@@ -30,14 +30,22 @@ on:
   push:
     branches: [master, main]
     paths:
-      - 'lean/comparator/**'
-      - 'lean/ModularSchur/**'
-      - 'lean/ModularSchur.lean'
-      - 'lean/lakefile.toml'
-      - 'lean/lake-manifest.json'
-      - 'lean/lean-toolchain'
-      - '.github/workflows/comparator.yml'
+      - "lean/comparator/**/*.lean"
+      - "!lean/comparator/classical/**"
+      - "lean/ModularSchur/**/*.lean"
+      - "lean/ModularSchur.lean"
+      - "lean/lean-toolchain"
+      - "lean/lakefile.toml"
+      - "lean/lake-manifest.json"
   pull_request:
+    paths:
+      - "lean/comparator/**/*.lean"
+      - "!lean/comparator/classical/**"
+      - "lean/ModularSchur/**/*.lean"
+      - "lean/ModularSchur.lean"
+      - "lean/lean-toolchain"
+      - "lean/lakefile.toml"
+      - "lean/lake-manifest.json"
   workflow_dispatch:
 
 permissions:
